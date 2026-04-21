@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${title}"></title>
+    <style>
+        .form-group { margin-bottom: 15px; }
+        label { display: inline-block; width: 120px; }
+        input { padding: 5px; width: 250px; }
+    </style>
+</head>
+<body>
+<h2 th:text="${title}"></h2>
+<form th:action="@{/doctors/save}" th:object="${doctor}" method="post">
+    <div class="form-group">
+        <label>Mã bác sĩ:</label>
+        <input type="text" th:field="*{id}" placeholder="VD: D003" required
+               th:readonly="${title == 'Cập nhật thông tin'}">
+    </div>
+    <div class="form-group">
+        <label>Họ tên:</label>
+        <input type="text" th:field="*{name}" required>
+    </div>
+    <div class="form-group">
+        <label>Chuyên khoa:</label>
+        <input type="text" th:field="*{specialty}">
+    </div>
+    <div class="form-group">
+        <label>Kinh nghiệm (năm):</label>
+        <input type="number" th:field="*{experienceYears}">
+    </div>
+    <div class="form-group">
+        <label>Số điện thoại:</label>
+        <input type="text" th:field="*{phone}">
+    </div>
+    <div class="form-group">
+        <label>Địa chỉ:</label>
+        <input type="text" th:field="*{address}">
+    </div>
+    <div class="form-group">
+        <label>Ngày vào làm:</label>
+        <input type="date" th:field="*{hireDate}">
+    </div>
+    <div class="form-group">
+        <label>Tên file ảnh:</label>
+        <input type="text" th:field="*{avatar}" placeholder="VD: doctor3.png">
+    </div>
+    <button type="submit">Lưu thông tin</button>
+    <a th:href="@{/doctors}">Hủy bỏ</a>
+</form>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Hệ thống Quản lý Bác sĩ - Medical Management</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+    h2 { color: #2c3e50; }
+    .header-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .search-box {
+      background: #f4f4f4;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+    }
+    th { background-color: #3498db; color: white; }
+    tr:nth-child(even) { background-color: #f9f9f9; }
+    tr:hover { background-color: #f1f1f1; }
+    .avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .btn {
+      padding: 8px 15px;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .btn-add { background-color: #27ae60; color: white; }
+    .btn-edit { background-color: #f39c12; color: white; }
+    .btn-search { background-color: #34495e; color: white; border: none; cursor: pointer; }
+    .no-data { text-align: center; color: #7f8c8d; padding: 20px; }
+  </style>
+</head>
+<body>
+
+<h2>Hệ thống Quản lý Bác sĩ (Doctor Edition)</h2>
+
+<div class="header-actions">
+  <a th:href="@{/doctors/add}" class="btn btn-add">+ Thêm bác sĩ mới</a>
+
+  <div class="search-box">
+    <form th:action="@{/doctors/search}" method="get">
+      <input type="text" name="phone" placeholder="Nhập số điện thoại..." required>
+      <button type="submit" class="btn btn-search">Tìm kiếm</button>
+      <a th:href="@{/doctors}" th:if="${param.phone}" style="margin-left: 10px;">Hủy lọc</a>
+    </form>
+  </div>
+</div>
+
+<table>
+  <thead>
+  <tr>
+    <th>Ảnh</th>
+    <th>Mã số</th>
+    <th>Họ tên</th>
+    <th>Chuyên khoa</th>
+    <th>Kinh nghiệm</th>
+    <th>Số điện thoại</th>
+    <th>Địa chỉ</th>
+    <th>Ngày vào làm</th>
+    <th>Thao tác</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="doc : ${doctors}">
+    <td>
+      <img th:src="@{'/images/' + ${doc.avatar}}" class="avatar" alt="No Avatar">
+    </td>
+    <td th:text="${doc.id}" style="font-weight: bold;"></td>
+    <td th:text="${doc.name}"></td>
+    <td th:text="${doc.specialty}"></td>
+    <td th:text="${doc.experienceYears + ' năm'}"></td>
+    <td th:text="${doc.phone}"></td>
+    <td th:text="${doc.address}"></td>
+    <td th:text="${doc.hireDate}"></td>
+    <td>
+      <a th:href="@{'/doctors/edit/' + ${doc.id}}" class="btn btn-edit">Sửa</a>
+    </td>
+  </tr>
+
+  <tr th:if="${#lists.isEmpty(doctors)}">
+    <td colspan="9" class="no-data">Không tìm thấy bác sĩ nào phù hợp.</td>
+  </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
